@@ -24,4 +24,5 @@ If a path is standard but Telltale shows it wrong (units, staleness, a widget th
 - One topic per PR, with a [Conventional Commits](https://www.conventionalcommits.org/) title (`feat: …`, `fix: …`, `docs: …`). PRs are squash-merged; the title becomes the commit.
 - CI builds the firmware and runs the host tests (`sh test/host/run.sh`); it must pass. New behaviour comes with host tests where it can.
 - Say what you tested on a real device and what you didn't.
+- A change to board code, drivers or start-up is power-cycled on the real board before it's merged: five times with all power cut, not a reset (docs/ADDING_A_BOARD.md, Power cycle).
 - Follow the design rules in [docs/SPEC.md](docs/SPEC.md) §4.
