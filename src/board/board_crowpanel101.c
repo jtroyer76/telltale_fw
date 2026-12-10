@@ -31,6 +31,7 @@ static const char *TAG = "board";
 #define I2C_SDA_GPIO            45
 #define I2C_SCL_GPIO            46
 #define I2C_FREQ_HZ             400000
+#define I2C_TIMEOUT_MS          100
 #define TOUCH_RST_GPIO          40
 
 #define DSI_LANES               2
@@ -135,6 +136,9 @@ static esp_err_t touch_init_at(i2c_master_bus_handle_t bus, uint8_t addr, esp_lc
     esp_lcd_panel_io_i2c_config_t io_cfg = ESP_LCD_TOUCH_IO_I2C_GT911_CONFIG();
     io_cfg.dev_addr = addr;
     io_cfg.scl_speed_hz = I2C_FREQ_HZ;
+    // Left at 0 the IO waits forever: after a power cycle the GT911 has NACKed and left the bus
+    // busy, and the I2C driver spun on it, so the panel never started and the screen stayed blank.
+    io_cfg.transaction_timeout_ms = I2C_TIMEOUT_MS;
     ESP_RETURN_ON_ERROR(esp_lcd_new_panel_io_i2c(bus, &io_cfg, &io), TAG, "touch I2C");
 
     esp_lcd_touch_io_gt911_config_t gt911_cfg = { .dev_addr = addr };
